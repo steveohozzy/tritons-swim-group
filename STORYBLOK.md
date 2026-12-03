@@ -238,7 +238,7 @@ Create the following components as nestable blocks and allow them in `page.body`
 
 ## Automatic publishing updates
 
-The production site uses the published Storyblok version. Local development and Vercel Preview deployments use drafts by default. Set `STORYBLOK_REVALIDATE_SECRET` in Vercel Production to a long random secret for the webhook setup. If you explicitly need draft content in a Vercel Preview deployment, set `STORYBLOK_VERSION=draft` for Preview only.
+The production site (including `tritons-swim-group.vercel.app`) uses the published Storyblok version. Local development and actual Vercel Preview deployments use drafts by default. The project’s `STORYBLOK_DELIVERY_API_TOKEN` and `STORYBLOK_REGION` must be available in both Production and Preview; `STORYBLOK_VERSION=draft` is set for Preview only. Set `STORYBLOK_REVALIDATE_SECRET` in Vercel Production to a long random secret for the webhook setup. If you explicitly need draft content in a Vercel Preview deployment, set `STORYBLOK_VERSION=draft` for Preview only.
 
 In Storyblok, open **Settings → Webhooks → + New Webhook** and configure:
 
