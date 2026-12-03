@@ -31,7 +31,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         <a href={lessonVenue.mapUrl} target="_blank" rel="noreferrer" className="mt-5 inline-flex rounded-full bg-violet-800 px-6 py-3 text-sm font-bold text-white hover:bg-violet-700">Get directions</a>
         <div className="mt-8 border-t border-violet-200 pt-6">
           {email && <div><p className="text-xs font-bold uppercase tracking-wider text-violet-700">Email</p><a href={`mailto:${email}`} className="mt-1 block break-all font-semibold text-[#251047]">{email}</a></div>}
-          {phone && <div className="mt-5"><p className="text-xs font-bold uppercase tracking-wider text-violet-700">Phone</p><a href={`tel:${phone.replace(/\\s/g, "")}`} className="mt-1 block font-semibold text-[#251047]">{phone}</a></div>}
+          {phone && <div className="mt-5"><p className="text-xs font-bold uppercase tracking-wider text-violet-700">Phone</p><a href={`tel:${phone.replace(/\s/g, "")}`} className="mt-1 block font-semibold text-[#251047]">{phone}</a></div>}
         </div>
       </aside>
     </section>
