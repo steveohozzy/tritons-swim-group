@@ -13,7 +13,7 @@ STORYBLOK_REVALIDATE_SECRET=your_long_random_secret
 RESEND_API_KEY=re_your_api_key
 RESEND_FROM_EMAIL=Tritons Swim Group <contact@your-verified-domain.co.uk>
 NEXT_PUBLIC_SITE_URL=https://tritons-swim-group.vercel.app
-# Optional: set STORYBLOK_VERSION=draft on Vercel Preview if you want preview deployments to show drafts
+# Optional: set STORYBLOK_VERSION=draft or published to override the automatic environment selection
 ```
 
 Add the same variable names in Vercel. Keep the Preview token private and never commit it.
@@ -34,7 +34,9 @@ Create these components in Storyblok's Block Library. Component names and field 
 - `heroEyebrow` — Text
 - `heroTitle` — Text
 - `heroIntro` — Textarea
-- `body` — Blocks; allow `richTextSection`, `imageTextBlock`, `callToAction`
+- `body` — Blocks; allow `heroBanner`, `richTextSection`, `imageTextBlock`, `callToAction`, `featureGrid`, `eventListing`, `galleryListing`, `lessonListing`, `timetableListing`, `newsListing`, `faqSection`, and `contactPanel`
+
+The page renderer supports both layouts: add a `heroBanner` as the first item in `body`, or use the root-level `heroEyebrow`, `heroTitle`, `heroIntro`, and `heroImage` fields. If a `heroBanner` block exists, it takes precedence. Do not populate both unless you intentionally want only the block hero to display.
 
 Create page stories with these root-level slugs: `home`, `about`, `lessons`, `timetable`, `events`, `gallery`, `news`, `join-us`, `contact`, `parent-information`.
 
@@ -142,7 +144,7 @@ Create these as nestable components, and allow them in `page.body`.
 
 ## Automatic publishing updates
 
-The production site uses the published Storyblok version. Local development defaults to drafts. Set `STORYBLOK_REVALIDATE_SECRET` in Vercel Production to the secret provided for the webhook setup. If you explicitly need draft content in a Vercel Preview deployment, set `STORYBLOK_VERSION=draft` for Preview only.
+The production site uses the published Storyblok version. Local development and Vercel Preview deployments use drafts by default. Set `STORYBLOK_REVALIDATE_SECRET` in Vercel Production to a long random secret for the webhook setup. If you explicitly need draft content in a Vercel Preview deployment, set `STORYBLOK_VERSION=draft` for Preview only.
 
 In Storyblok, open **Settings → Webhooks → + New Webhook** and configure:
 
