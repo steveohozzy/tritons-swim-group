@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pageContent, fallbackPageBlocks } from "@/lib/demo-content";
-import { getStory } from "@/lib/storyblok";
+import { getStory, getPageBlocks } from "@/lib/storyblok";
 import { StoryblokBlocks } from "@/components/storyblok-blocks";
 import { ContactForm } from "@/components/contact-form";
 import { SiteHero } from "@/components/site-hero";
@@ -39,8 +39,7 @@ export default async function ContentPage({ params, searchParams }: { params: Pr
   const fallback = pageContent[slug];
   if (!story && !fallback) notFound();
   const content = story?.content || {};
-  const cmsBlocks = Array.isArray(content.body) ? content.body : Array.isArray(content.blocks) ? content.blocks : [];
-  const blocks = cmsBlocks.length ? cmsBlocks : fallbackPageBlocks[slug] || [];
+  const blocks = getPageBlocks(content, fallbackPageBlocks[slug] || []);
   const hasHeroBlock = blocks.some((block: any) => block.component === "heroBanner");
   const title = content.title || fallback?.title || slug.replaceAll("-", " ");
   const eyebrow = content.eyebrow || fallback?.eyebrow || "";
@@ -56,7 +55,8 @@ export default async function ContentPage({ params, searchParams }: { params: Pr
           breadcrumbs={[{ label: "Home", href: "/" }, { label: slug.replaceAll("-", " ") }]}
         />
       )}
-      {slug === "contact" ? (
+      {blocks.map((block: any, index: number) => <StoryblokBlocks key={block._uid || `${slug}-block-${index}`} blok={block} />)}
+      {slug === "contact" && (
         <section className="mx-auto grid max-w-7xl gap-10 px-5 py-16 lg:grid-cols-[1.1fr_.9fr] lg:px-8">
           <ContactForm key={`${query.subject || ""}-${query.message || ""}`} recipient={contactEmail} initialSubject={query.subject} initialMessage={query.message} />
           <aside className="self-start rounded-[2rem] bg-violet-50 p-7 sm:p-9">
@@ -70,7 +70,7 @@ export default async function ContentPage({ params, searchParams }: { params: Pr
             </div>
           </aside>
         </section>
-      ) : blocks.map((block: any) => <StoryblokBlocks key={block._uid} blok={block} />)}
+      )}
     </div>
   );
 }
