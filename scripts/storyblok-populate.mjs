@@ -437,6 +437,11 @@ for (const component of schemaOperations) {
   await sleep(400);
 }
 
+if (process.argv.includes("--schema-only")) {
+  console.log("Schema-only update complete. No stories were changed or published.");
+  process.exit(0);
+}
+
 for (const operation of operations) {
   let storyId = operation.id;
   if (operation.action === "create") {
