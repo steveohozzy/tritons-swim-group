@@ -36,7 +36,7 @@ Create these components in Storyblok's Block Library. Component names and field 
 - `heroIntro` — Textarea (legacy fallback only; use `intro` for new edits)
 - `body` — Blocks; allow `heroBanner`, `richTextSection`, `imageTextBlock`, `callToAction`, `featureGrid`, `eventListing`, `galleryListing`, `lessonListing`, `timetableListing`, `newsListing`, `faqSection`, and `contactPanel`
 
-The page renderer supports both layouts: add a `heroBanner` as the first item in `body`, or use the root-level `heroEyebrow`, `heroTitle`, `heroIntro`, and `heroImage` fields. If a `heroBanner` block exists, it takes precedence. Do not populate both unless you intentionally want only the block hero to display.
+Every Page story uses the root-level `title`, `eyebrow`, and `intro` fields for its visible hero text. The `body` field controls the sections below the hero. A legacy `heroBanner` block may remain in Body for its image, image alt text, caption and optional buttons, but its text fields are not used. The legacy root-level `heroEyebrow`, `heroTitle`, and `heroIntro` fields remain supported as fallbacks for older stories; use the standard root fields for all new edits.
 
 Create page stories with these root-level slugs: `home`, `about`, `lessons`, `timetable`, `events`, `gallery`, `news`, `join-us`, `contact`, `parent-information`.
 
@@ -48,7 +48,7 @@ Create page stories with these root-level slugs: `home`, `about`, `lessons`, `ti
 - `seoDescription` — search description (falls back to the page intro)
 - `body` — all sections below the hero; add, edit, remove and reorder nestable blocks here
 
-The website renders those root fields directly. A `heroBanner` inside the lessons Body is not used because the root Page fields are the single source of truth for the hero. The Body is not replaced with local fallback sections when Storyblok supplies an empty Body array.
+The website renders those root fields directly on the Lessons page, just as it does on the homepage, Contact and general pages. The Body is rendered below the hero; an intentionally empty Body stays empty.
 
 **Event** (content type)
 - `title` — Text
