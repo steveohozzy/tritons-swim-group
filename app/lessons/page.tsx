@@ -9,13 +9,13 @@ import { SiteHero } from "@/components/site-hero";
 export async function generateMetadata(): Promise<Metadata> {
   const story = await getStory("lessons");
   const content = story?.content || {};
-  const title = content.seoTitle || "Swimming Lessons in Chesham | Tritons Swim Group";
+  const title = "Swimming Lessons in Chesham | Tritons Swim Group";
   const description = "Looking for swimming lessons in Chesham? Tritons Swim Group runs lessons at Heritage House School on Cameron Road. Explore our swimming pathways and contact the team about getting started.";
   return {
     title: { absolute: title },
-    description: content.seoDescription || description,
+    description,
     alternates: { canonical: "/lessons" },
-    openGraph: { title, description: content.seoDescription || description, url: "/lessons" }
+    openGraph: { title, description, url: "/lessons" }
   };
 }
 
