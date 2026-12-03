@@ -122,25 +122,119 @@ Create one story with the slug `site-settings`.
 
 ### Nestable blocks
 
-Create these as nestable components, and allow them in `page.body`.
+Create the following components as nestable blocks and allow them in `page.body`. The component names and field keys must match exactly because the frontend maps them by the `component` value.
+
+**heroBanner**
+- `eyebrow` — Text
+- `title` — Text
+- `intro` — Textarea
+- `image` — Asset
+- `imageAlt` — Text
+- `imageCaption` — Text
+- `showPrimaryButton` — Boolean
+- `primaryButtonText` — Text
+- `primaryButtonLink` — Link
+- `showSecondaryButton` — Boolean
+- `secondaryButtonText` — Text
+- `secondaryButtonLink` — Link
 
 **richTextSection**
+- `eyebrow` — Text
 - `title` — Text
 - `body` — Richtext
+- `alignment` — Option (left, center)
 
 **imageTextBlock**
 - `eyebrow` — Text
 - `title` — Text
 - `text` — Textarea
 - `image` — Asset
+- `imagePosition` — Option (left, right)
+- `showLink` — Boolean
+- `linkText` — Text
+- `link` — Link
 
 **callToAction**
 - `eyebrow` — Text
 - `title` — Text
 - `text` — Textarea
+- `showButton` — Boolean
 - `buttonText` — Text
 - `link` — Link
 
+**featureGrid**
+- `eyebrow` — Text
+- `title` — Text
+- `intro` — Textarea
+- `columns` — Option (2, 3, 4)
+- `items` — Blocks; allow `featureCard`
+
+**featureCard** (nested block)
+- `number` — Text
+- `title` — Text
+- `text` — Textarea
+- `image` — Asset
+- `linkText` — Text
+- `link` — Link
+
+**eventListing**
+- `eyebrow` — Text
+- `title` — Text
+- `intro` — Textarea
+- `displayLimit` — Number
+- `displayMode` — Option (list, calendar)
+- `showViewAll` — Boolean
+- `viewAllText` — Text
+- `viewAllLink` — Link
+
+**galleryListing**
+- `eyebrow` — Text
+- `title` — Text
+- `intro` — Textarea
+- `displayLimit` — Number
+- `showViewAll` — Boolean
+- `viewAllText` — Text
+- `viewAllLink` — Link
+
+**lessonListing**
+- `eyebrow` — Text
+- `title` — Text
+- `intro` — Textarea
+- `displayLimit` — Number
+
+**timetableListing**
+- `eyebrow` — Text
+- `title` — Text
+- `intro` — Textarea
+- `disclaimer` — Textarea
+
+**newsListing**
+- `eyebrow` — Text
+- `title` — Text
+- `intro` — Textarea
+- `displayLimit` — Number
+
+**faqSection**
+- `eyebrow` — Text
+- `title` — Text
+- `intro` — Textarea
+- `items` — Blocks; allow `faqItem`
+
+**faqItem** (nested block)
+- `question` — Text
+- `answer` — Richtext
+
+**contactPanel**
+- `eyebrow` — Text
+- `title` — Text
+- `text` — Richtext
+- `showButton` — Boolean
+- `buttonText` — Text
+- `buttonLink` — Link
+- `secondaryTitle` — Text
+- `secondaryText` — Richtext
+- `secondaryLinkText` — Text
+- `secondaryLink` — Link
 
 ## Automatic publishing updates
 
