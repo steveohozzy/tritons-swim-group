@@ -15,7 +15,7 @@ function getLessonData(story: any, slug: string) {
     title: cms.title || fallback?.title || story?.name || "Swimming lessons",
     eyebrow: cms.eyebrow || fallback?.eyebrow || "Tritons Swim Group · Chesham",
     intro: cms.intro || cms.summary || cms.description || fallback?.intro || "",
-    focus: Array.isArray(cms.focus) ? cms.focus : typeof cms.focus === "string" ? cms.focus.split(/\\r?\\n/).map((item: string) => item.trim()).filter(Boolean) : Array.isArray(cms.learningOutcomes) ? cms.learningOutcomes : fallback?.focus || [],
+    focus: Array.isArray(cms.focus) ? cms.focus : typeof cms.focus === "string" ? cms.focus.split(/\r?\n/).map((item: string) => item.trim()).filter(Boolean) : Array.isArray(cms.learningOutcomes) ? cms.learningOutcomes : fallback?.focus || [],
     suitableFor: cms.suitableFor || cms.whoIsItFor || fallback?.suitableFor || "",
     nextSteps: cms.nextSteps || cms.progression || fallback?.nextSteps || "",
     image: cms.image?.filename || "",
