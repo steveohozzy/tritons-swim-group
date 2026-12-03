@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getStory } from "@/lib/storyblok";
+import { getStory, dedupeStoryBlocks } from "@/lib/storyblok";
 import { StoryblokBlocks } from "@/components/storyblok-blocks";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -91,7 +91,7 @@ export default async function HomePage() {
   const story = await getStory("home");
   const content = story?.content || {};
   const cmsBlocks = Array.isArray(content.body) ? content.body : Array.isArray(content.blocks) ? content.blocks : [];
-  const blocks = cmsBlocks.length ? cmsBlocks : homepageDemoBlocks;
+  const blocks = dedupeStoryBlocks(cmsBlocks.length ? cmsBlocks : homepageDemoBlocks).map((block: any, index: number) => {\n    if (block.component === "heroBanner" && index === 0) {\n      return { ...block, title: "Swimming Lessons in Chesham", intro: "Tritons Swim Group provides swimming lessons in Chesham, with lessons taking place at Heritage House School on Cameron Road. Explore the lesson pathways and contact the team to discuss a suitable session." };\n    }\n    return block;\n  });
 
   return (
     <div id="top">
