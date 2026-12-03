@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getStory, dedupeStoryBlocks } from "@/lib/storyblok";\nimport { fallbackPageBlocks } from "@/lib/demo-content";
+import { getStory, dedupeStoryBlocks } from "@/lib/storyblok";
+import { fallbackPageBlocks } from "@/lib/demo-content";
 import { lessonVenue } from "@/lib/site-details";
 import { StoryblokBlocks } from "@/components/storyblok-blocks";
 import { SiteHero } from "@/components/site-hero";
