@@ -30,10 +30,10 @@ Create these components in Storyblok's Block Library. Component names and field 
 - `seoDescription` — Textarea (optional; custom search description)
 - `eyebrow` — Text
 - `intro` — Textarea
-- `heroImage` — Asset
-- `heroEyebrow` — Text
-- `heroTitle` — Text
-- `heroIntro` — Textarea
+- `heroImage` — Asset (optional root-level hero image when a page does not use a heroBanner block)
+- `heroEyebrow` — Text (optional root-level hero eyebrow)
+- `heroTitle` — Text (optional root-level hero title)
+- `heroIntro` — Textarea (optional root-level hero introduction)
 - `body` — Blocks; allow `heroBanner`, `richTextSection`, `imageTextBlock`, `callToAction`, `featureGrid`, `eventListing`, `galleryListing`, `lessonListing`, `timetableListing`, `newsListing`, `faqSection`, and `contactPanel`
 
 The page renderer supports both layouts: add a `heroBanner` as the first item in `body`, or use the root-level `heroEyebrow`, `heroTitle`, `heroIntro`, and `heroImage` fields. If a `heroBanner` block exists, it takes precedence. Do not populate both unless you intentionally want only the block hero to display.
@@ -53,7 +53,7 @@ The website renders those root fields directly. A `heroBanner` inside the lesson
 **Event** (content type)
 - `title` — Text
 - `startDate` — Date
-- `endDate` — Date
+- `endDate` — Date (optional; shown on event detail pages as the end of a date range)
 - `startTime` — Text
 - `endTime` — Text
 - `category` — Text
@@ -83,7 +83,10 @@ Create one story per recurring session. Use 24-hour time (for example, `16:00`).
 
 **lessonType** (content type)
 - `title` — Text
-- `summary` — Textarea
+- `eyebrow` — Text (optional; shown above the lesson title)
+- `summary` — Textarea (the lesson introduction)
+- `seoTitle` — Text (optional; browser/search result title)
+- `seoDescription` — Textarea (optional; search description)
 - `ageRange` — Text
 - `abilityLevel` — Text
 - `image` — Asset
@@ -92,6 +95,7 @@ Create one story per recurring session. Use 24-hour time (for example, `16:00`).
 - `suitableFor` — Textarea
 - `nextSteps` — Textarea
 - `enquiryLink` — Link
+- `enquiryButtonText` — Text (optional; defaults to “Ask about lesson”)
 
 Create these four stories at the root of the space (not inside a folder), using exact slugs: `water-confidence`, `learn-to-swim`, `stroke-development`, `adult-swimming`. The root-level slugs are used by the lesson detail URLs.
 
@@ -106,6 +110,7 @@ Create one story per album. Upload photos into `photos`; the homepage uses album
 
 **newsArticle** (content type)
 - `title` — Text
+- `category` — Text (optional; displayed on news cards)
 - `seoTitle` — Text (optional)
 - `seoDescription` — Textarea (optional)
 - `publishedDate` — Date
@@ -127,7 +132,7 @@ Create one story per article inside a `news` folder. Use a unique story slug for
 - `contactPhone` — Text
 - `facebookUrl` — Link
 - `instagramUrl` — Link
-- `poolAddress` — Textarea
+- `poolAddress` — Textarea (displayed in the contact details and footer; falls back to the configured venue address)
 - `navigationItems` — Blocks; allow `navigationItem`
 - `headerButtonText` — Text
 - `headerButtonLink` — Link
