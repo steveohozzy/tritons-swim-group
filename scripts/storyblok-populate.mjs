@@ -193,9 +193,15 @@ for (const slug of pageSlugs) {
   if (page.content?.component !== "page") continue;
   const content = structuredClone(page.content || { component: "page" });
   let changed = false;
-  for (const [key, value] of Object.entries({ title: pageInfo.title, eyebrow: pageInfo.eyebrow, intro: pageInfo.intro, seoTitle: seo.title, seoDescription: seo.description })) {
-    if (content[key] !== value) { content[key] = value; changed = true; }
-  }
+  // Add defaults only when a field is blank. Never replace copy already
+  // maintained by an editor in Storyblok.
+  if (fillMissing(content, {
+    title: pageInfo.title,
+    eyebrow: pageInfo.eyebrow,
+    intro: pageInfo.intro,
+    seoTitle: seo.title,
+    seoDescription: seo.description,
+  })) changed = true;
   // The page's visible H1 lives in its Hero Banner block. Build a maintained
   // hero for every page, then refresh the existing block by component/position
   // even when its old title differs from the new SEO copy.
@@ -231,8 +237,10 @@ for (const slug of pageSlugs) {
       const existingBlock = existingBlocks[index];
       // Refresh maintained copy while preserving image assets, block UIDs,
       // custom fields and any other editor-managed values.
-      const refreshed = { ...existingBlock, ...fallbackBlock, _uid: existingBlock._uid || fallbackBlock._uid };
-      if (JSON.stringify(refreshed) !== JSON.stringify(existingBlock)) changed = true;
+      const refreshed = { ...fallbackBlock, ...existingBlock, _uid: existingBlock._uid || fallbackBlock._uid };
+      // Preserve every non-empty editor-authored field; use fallback values
+      // only to complete fields that have not been filled in yet.
+      if (fillMissing(refreshed, fallbackBlock)) changed = true;
       existingBlocks[index] = refreshed;
       return refreshed;
     });
