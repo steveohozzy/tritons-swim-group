@@ -5,8 +5,8 @@ import { StoryblokBlocks } from "@/components/storyblok-blocks";
 export async function generateMetadata(): Promise<Metadata> {
   const story = await getStory("home");
   const c = story?.content || {};
-  const title = c.seoTitle || "Swimming Lessons in Chesham | Tritons Swim Group";
-  const description = c.seoDescription || "Looking for swimming lessons in Chesham? Explore Tritons Swim Group’s swimming pathways, from water confidence and learn-to-swim foundations to stroke development and adult swimming.";
+  const title = "Swimming Lessons in Chesham | Tritons Swim Group";
+  const description = "Tritons Swim Group runs swimming lessons in Chesham at Heritage House School, Cameron Road, HP5 3BP. Explore the lesson pathways and contact the team to find out more.";
   return { title: { absolute: title }, description, alternates: { canonical: "/" }, openGraph: { title, description, url: "/" } };
 }
 
