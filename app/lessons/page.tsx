@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getStory, dedupeStoryBlocks } from "@/lib/storyblok";
+import { getStory, dedupeStoryBlocks } from "@/lib/storyblok";\nimport { fallbackPageBlocks } from "@/lib/demo-content";
 import { lessonVenue } from "@/lib/site-details";
 import { StoryblokBlocks } from "@/components/storyblok-blocks";
 import { SiteHero } from "@/components/site-hero";
@@ -22,7 +22,7 @@ export default async function LessonsPage() {
   const story = await getStory("lessons");
   const content = story?.content || {};
   const cmsBlocks = Array.isArray(content.body) ? content.body : Array.isArray(content.blocks) ? content.blocks : [];
-  const sourceBlocks = cmsBlocks.length ? cmsBlocks : [];
+  const sourceBlocks = cmsBlocks.length ? cmsBlocks : fallbackPageBlocks.lessons || [];
   const blocks = dedupeStoryBlocks(sourceBlocks).map((block: any, index: number) => {
     if (block.component === "heroBanner" && index === 0) {
       return {
