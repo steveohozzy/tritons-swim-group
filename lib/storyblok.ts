@@ -4,7 +4,13 @@ const token = process.env.STORYBLOK_DELIVERY_API_TOKEN;
 const region = process.env.STORYBLOK_REGION || "eu";
 
 export const storyblokEnabled = Boolean(token);
-export const storyblokVersion: ISbStoriesParams["version"] = process.env.STORYBLOK_VERSION === "draft" ? "draft" : process.env.NODE_ENV === "production" ? "published" : "draft";
+const configuredStoryblokVersion = process.env.STORYBLOK_VERSION;
+export const storyblokVersion: ISbStoriesParams["version"] =
+  configuredStoryblokVersion === "draft" || configuredStoryblokVersion === "published"
+    ? configuredStoryblokVersion
+    : process.env.VERCEL_ENV === "production"
+      ? "published"
+      : "draft";
 
 if (token) {
   storyblokInit({
@@ -75,4 +81,40 @@ export function dedupeStoryBlocks(blocks: any[]) {
 
 export function assetUrl(asset: any) {
   return typeof asset === "string" ? asset : asset?.filename || "";
+}
+
+/**
+ * Storyblok pages in this space support both legacy/root-level hero fields and
+ * a heroBanner block inside body. Prefer the explicit CMS hero, and never
+ * replace editor-authored copy with hard-coded page text.
+ */
+export function getPageBlocks(content: any, fallbackBlocks: any[] = []) {
+  const cmsBlocks = Array.isArray(content?.body)
+    ? content.body
+    : Array.isArray(content?.blocks)
+      ? content.blocks
+      : [];
+  const blocks = cmsBlocks.length ? cmsBlocks : fallbackBlocks;
+  const hasHeroBlock = blocks.some((block) => block?.component === "heroBanner");
+  const hasRootHero = Boolean(
+    content?.heroTitle ||
+    content?.heroIntro ||
+    content?.heroImage?.filename ||
+    content?.heroEyebrow
+  );
+
+  if (!hasHeroBlock && hasRootHero) {
+    const rootHero = {
+      _uid: "storyblok-root-hero",
+      component: "heroBanner",
+      eyebrow: content.heroEyebrow || content.eyebrow || "",
+      title: content.heroTitle || content.title || "",
+      intro: content.heroIntro || content.intro || "",
+      image: content.heroImage || null,
+      imageAlt: content.heroImage?.alt || "",
+    };
+    return [rootHero, ...blocks.filter((block) => block?.component !== "heroBanner")];
+  }
+
+  return blocks;
 }
