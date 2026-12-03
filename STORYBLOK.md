@@ -40,7 +40,7 @@ The page renderer supports both layouts: add a `heroBanner` as the first item in
 
 Create page stories with these root-level slugs: `home`, `about`, `lessons`, `timetable`, `events`, `gallery`, `news`, `join-us`, `contact`, `parent-information`.
 
-**event** (content type)
+**Event** (content type)
 - `title` — Text
 - `startDate` — Date
 - `endDate` — Date
@@ -108,6 +108,7 @@ Create one story per article inside a `news` folder. Use a unique story slug for
 
 **siteSettings** (content type)
 - `siteName` — Text
+- `siteTagline` — Text
 - `siteDescription` — Textarea
 - `logo` — Asset
 - `brandPurple` — Text
@@ -117,12 +118,29 @@ Create one story per article inside a `news` folder. Use a unique story slug for
 - `facebookUrl` — Link
 - `instagramUrl` — Link
 - `poolAddress` — Textarea
+- `navigationItems` — Blocks; allow `navigationItem`
+- `headerButtonText` — Text
+- `headerButtonLink` — Link
+- `footerIntro` — Textarea
+- `footerExploreTitle` — Text
+- `footerExploreLinks` — Blocks; allow `navigationItem`
+- `footerHelpfulTitle` — Text
+- `footerHelpfulLinks` — Blocks; allow `navigationItem`
+- `footerContactTitle` — Text
+- `footerContactText` — Textarea
+- `copyrightText` — Text
+- `footerBottomText` — Text
 
-Create one story with the slug `site-settings`.
+Create one story with the slug `site-settings`. These fields power the shared site header and footer, not just individual page content.
 
 ### Nestable blocks
 
 Create the following components as nestable blocks and allow them in `page.body`. The component names and field keys must match exactly because the frontend maps them by the `component` value.
+
+**navigationItem** (nested block for site settings)
+- `label` — Text
+- `link` — Link
+- `openInNewTab` — Boolean
 
 **heroBanner**
 - `eyebrow` — Text
