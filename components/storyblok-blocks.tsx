@@ -13,7 +13,7 @@ import { lessonTypes as fallbackLessons } from "@/lib/lesson-content";
 
 type Block={_uid:string;component:string;[key:string]:any};
 function hasLink(link:any){return Boolean(link&&(link.url||link.cached_url));}
-function RichText({document}:{document:any}) {
+export function RichText({document}:{document:any}) {
  if(!document)return null;
  if(typeof document==="string")return <p className="whitespace-pre-line text-base leading-8 text-[#777487]">{document}</p>;
  const render=(node:any,key:string):any=>{
