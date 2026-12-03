@@ -59,6 +59,20 @@ export function storyblokLink(link: any, fallback = "/") {
   return path.startsWith("/") ? path : `/${path}`;
 }
 
+export function dedupeStoryBlocks(blocks: any[]) {
+  const seen = new Set<string>();
+  return blocks.filter((block) => {
+    if (!block || typeof block !== "object") return false;
+    const comparable = { ...block };
+    delete comparable._uid;
+    delete comparable._editable;
+    const signature = JSON.stringify(comparable);
+    if (seen.has(signature)) return false;
+    seen.add(signature);
+    return true;
+  });
+}
+
 export function assetUrl(asset: any) {
   return typeof asset === "string" ? asset : asset?.filename || "";
 }
