@@ -363,8 +363,17 @@ function addSchemaFields(componentName, fields) {
 }
 
 addSchemaFields("page", { seoTitle: "text", seoDescription: "textarea" });
-addSchemaFields("newsArticle", { seoTitle: "text", seoDescription: "textarea" });
-addSchemaFields("lessonType", { seoTitle: "text", seoDescription: "textarea" });
+addSchemaFields("newsArticle", {
+  category: "text",
+  seoTitle: "text",
+  seoDescription: "textarea",
+});
+addSchemaFields("lessonType", {
+  eyebrow: "text",
+  seoTitle: "text",
+  seoDescription: "textarea",
+  enquiryButtonText: "text",
+});
 addSchemaFields("Event", { seoTitle: "text", seoDescription: "textarea" });
 addSchemaFields("siteSettings", {
   siteDescription: "textarea",
