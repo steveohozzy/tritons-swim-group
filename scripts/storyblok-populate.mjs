@@ -115,6 +115,17 @@ function fillMissing(target, source) {
   return changed;
 }
 
+function cleanPageBlocks(blocks) {
+  return (blocks || []).map((block) => {
+    if (block?.component !== "heroBanner") return block;
+    const cleaned = { ...block };
+    delete cleaned.eyebrow;
+    delete cleaned.title;
+    delete cleaned.intro;
+    return cleaned;
+  });
+}
+
 function navigationBlocks(items, prefix) {
   return items.map((item, index) => ({
     _uid: `${prefix}-${index + 1}-${randomUUID().slice(0, 8)}`,
@@ -175,7 +186,7 @@ for (const slug of pageSlugs) {
   const pageInfo = pageContent[slug];
   const seo = seoPages[slug] || { title: `${pageInfo.title} | Tritons Swim Group`, description: pageInfo.intro };
   if (!page) {
-    const body = slug === "home" ? homepageBlocks : (fallbackPages[slug] || []);
+    const body = cleanPageBlocks(slug === "home" ? homepageBlocks : (fallbackPages[slug] || []));
     const content = {
       component: "page",
       _uid: randomUUID(),
@@ -205,7 +216,7 @@ for (const slug of pageSlugs) {
   // The page's visible H1 lives in its Hero Banner block. Build a maintained
   // hero for every page, then refresh the existing block by component/position
   // even when its old title differs from the new SEO copy.
-  const fallbackBody = slug === "home" ? homepageBlocks : [
+  const fallbackBody = cleanPageBlocks(slug === "home" ? homepageBlocks : [
     {
       _uid: `${slug}-hero`,
       component: "heroBanner",
@@ -214,7 +225,7 @@ for (const slug of pageSlugs) {
       intro: pageInfo.intro,
     },
     ...(fallbackPages[slug] || []),
-  ];
+  ]);
   if (fallbackBody.length) {
     if (!Array.isArray(content.body)) content.body = [];
     const existingBlocks = [...content.body];
@@ -238,6 +249,11 @@ for (const slug of pageSlugs) {
       // Refresh maintained copy while preserving image assets, block UIDs,
       // custom fields and any other editor-managed values.
       const refreshed = { ...fallbackBlock, ...existingBlock, _uid: existingBlock._uid || fallbackBlock._uid };
+      if (refreshed.component === "heroBanner") {
+        delete refreshed.eyebrow;
+        delete refreshed.title;
+        delete refreshed.intro;
+      }
       // Preserve every non-empty editor-authored field; use fallback values
       // only to complete fields that have not been filled in yet.
       if (fillMissing(refreshed, fallbackBlock)) changed = true;
@@ -293,7 +309,7 @@ for (const article of newsArticles) {
     ...(source.publishedDate ? { publishedDate: source.publishedDate } : {}),
     ...(source.coverImage ? { coverImage: source.coverImage } : {}),
     ...(source.imageCaption ? { imageCaption: source.imageCaption } : {}),
-    // category is intentionally omitted: it is not a registered newsArticle field.
+    ...(source.category ? { category: source.category } : {}),
   };
   if (!existing) {
     queueCreate(content.title, article.slug, { ...content, _uid: randomUUID() }, "Create missing news article from existing fallback article copy");
