@@ -91,7 +91,8 @@ export default async function HomePage() {
   const story = await getStory("home");
   const content = story?.content || {};
   const cmsBlocks = Array.isArray(content.body) ? content.body : Array.isArray(content.blocks) ? content.blocks : [];
-  const blocks = dedupeStoryBlocks(cmsBlocks.length ? cmsBlocks : homepageDemoBlocks).map((block: any, index: number) => {\n    if (block.component === "heroBanner" && index === 0) {
+  const blocks = dedupeStoryBlocks(cmsBlocks.length ? cmsBlocks : homepageDemoBlocks).map((block: any, index: number) => {
+    if (block.component === "heroBanner" && index === 0) {
       return { ...block, title: "Swimming Lessons in Chesham", intro: "Tritons Swim Group provides swimming lessons in Chesham, with lessons taking place at Heritage House School on Cameron Road. Explore the lesson pathways and contact the team to discuss a suitable session." };
     }
     return block;
