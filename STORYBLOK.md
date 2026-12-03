@@ -18,6 +18,8 @@ NEXT_PUBLIC_SITE_URL=https://tritons-swim-group.vercel.app
 
 Add the same variable names in Vercel. Keep the Preview token private and never commit it.
 
+To synchronise the component fields safely without changing any stories, add `STORYBLOK_MANAGEMENT_TOKEN` and `STORYBLOK_SPACE_ID` to your local `.env.local`, then run `npm run storyblok:schema`. This updates only component schemas: it adds the missing SEO/category/lesson fields and removes the duplicate `eyebrow`, `title`, and `intro` fields from the legacy `heroBanner` component. It does not edit or publish any stories.
+
 ## Component schemas
 
 Create these components in Storyblok's Block Library. Component names and field keys are case-sensitive.
