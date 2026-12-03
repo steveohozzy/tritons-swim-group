@@ -274,8 +274,8 @@ for (let index = 0; index < lessonTypes.length; index += 1) {
   if (!existing) {
     queueCreate(lesson.title, lesson.slug, { ...content, _uid: randomUUID() }, "Create missing lesson pathway from existing lesson fallback copy");
   } else if (existing.content?.component === "lessonType") {
-    const merged = { ...structuredClone(existing.content), ...content, _uid: existing.content._uid };
-    if (JSON.stringify(merged) !== JSON.stringify(existing.content)) queueUpdate(existing, merged, "Refresh lesson copy and SEO-relevant descriptions while preserving editor media and extra fields");
+    const merged = { ...content, ...structuredClone(existing.content), _uid: existing.content._uid };
+    if (fillMissing(merged, content)) queueUpdate(existing, merged, "Fill missing lesson fields and SEO metadata without replacing editor-authored content");
   }
 }
 
@@ -298,8 +298,8 @@ for (const article of newsArticles) {
   if (!existing) {
     queueCreate(content.title, article.slug, { ...content, _uid: randomUUID() }, "Create missing news article from existing fallback article copy");
   } else if (existing.content?.component === "newsArticle") {
-    const merged = { ...structuredClone(existing.content), ...content, _uid: existing.content._uid };
-    if (JSON.stringify(merged) !== JSON.stringify(existing.content)) queueUpdate(existing, merged, "Refresh news titles, excerpts, SEO metadata and article copy while preserving editor-only fields");
+    const merged = { ...content, ...structuredClone(existing.content), _uid: existing.content._uid };
+    if (fillMissing(merged, content)) queueUpdate(existing, merged, "Fill missing news fields and SEO metadata without replacing editor-authored content");
   }
 }
 
@@ -325,11 +325,6 @@ if (settings?.content?.component === "siteSettings") {
     headerButtonText: "Join the group",
     headerButtonLink: { linktype: "url", url: "/join-us", cached_url: "join-us" },
   });
-  const refreshedSiteDescription = "Discover swimming lessons in Chesham with Tritons Swim Group. Explore water confidence, learn-to-swim, stroke development and adult swimming, and contact the team about suitable sessions.";
-  if (content.siteDescription !== refreshedSiteDescription) {
-    content.siteDescription = refreshedSiteDescription;
-    changed = true;
-  }
   if (!Array.isArray(content.navigationItems) || content.navigationItems.length === 0) {
     content.navigationItems = navigationBlocks(navigation, "nav");
     changed = true;
