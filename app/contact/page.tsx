@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { getStory } from "@/lib/storyblok";
+import { getStory, getPageBlocks } from "@/lib/storyblok";
+import { StoryblokBlocks } from "@/components/storyblok-blocks";
 import { lessonVenue } from "@/lib/site-details";
 import { ContactForm } from "@/components/contact-form";
 
@@ -10,13 +11,17 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ subject?: string; message?: string }> }) {
-  const [query, settingsStory] = await Promise.all([searchParams, getStory("site-settings")]);
+  const [query, settingsStory, contactStory] = await Promise.all([searchParams, getStory("site-settings"), getStory("contact")]);
   const settings = settingsStory?.content || {};
+  const content = contactStory?.content || {};
+  const blocks = getPageBlocks(content, []);
   const email = String(settings.contactEmail || "").trim() || "tritonsswimgroup@gmail.com";
   const phone = String(settings.contactPhone || "").trim();
 
   return (
-    <section className="mx-auto grid max-w-7xl gap-10 px-5 py-16 lg:grid-cols-[1.1fr_.9fr] lg:px-8">
+    <div className="min-h-[50vh]">
+      {blocks.map((block: any, index: number) => <StoryblokBlocks key={block._uid || `contact-block-${index}`} blok={block} />)}
+      <section className="mx-auto grid max-w-7xl gap-10 px-5 py-16 lg:grid-cols-[1.1fr_.9fr] lg:px-8">
       <div>
         <span className="text-xs font-extrabold uppercase tracking-[.2em] text-violet-700">Say hello</span>
         <h1 className="mt-3 font-display text-4xl font-extrabold text-[#251047] sm:text-5xl">Contact Tritons Swim Group</h1>
@@ -34,6 +39,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
           {phone && <div className="mt-5"><p className="text-xs font-bold uppercase tracking-wider text-violet-700">Phone</p><a href={`tel:${phone.replace(/\s/g, "")}`} className="mt-1 block font-semibold text-[#251047]">{phone}</a></div>}
         </div>
       </aside>
-    </section>
+      </section>
+    </div>
   );
 }
