@@ -89,12 +89,13 @@ export function assetUrl(asset: any) {
  * replace editor-authored copy with hard-coded page text.
  */
 export function getPageBlocks(content: any, fallbackBlocks: any[] = []) {
+  const hasCmsBody = Array.isArray(content?.body) || Array.isArray(content?.blocks);
   const cmsBlocks = Array.isArray(content?.body)
     ? content.body
     : Array.isArray(content?.blocks)
       ? content.blocks
       : [];
-  const blocks = cmsBlocks.length ? cmsBlocks : fallbackBlocks;
+  const blocks = hasCmsBody ? cmsBlocks : fallbackBlocks;
   const hasHeroBlock = blocks.some((block: any) => block?.component === "heroBanner");
   const hasRootHero = Boolean(
     content?.heroTitle ||
