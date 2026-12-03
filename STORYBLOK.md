@@ -30,10 +30,10 @@ Create these components in Storyblok's Block Library. Component names and field 
 - `seoDescription` — Textarea (optional; custom search description)
 - `eyebrow` — Text
 - `intro` — Textarea
-- `heroImage` — Asset (optional root-level hero image when a page does not use a heroBanner block)
-- `heroEyebrow` — Text (optional root-level hero eyebrow)
-- `heroTitle` — Text (optional root-level hero title)
-- `heroIntro` — Textarea (optional root-level hero introduction)
+- `heroImage` — Asset (optional image shown in the shared page hero)
+- `heroEyebrow` — Text (legacy fallback only; use `eyebrow` for new edits)
+- `heroTitle` — Text (legacy fallback only; use `title` for new edits)
+- `heroIntro` — Textarea (legacy fallback only; use `intro` for new edits)
 - `body` — Blocks; allow `heroBanner`, `richTextSection`, `imageTextBlock`, `callToAction`, `featureGrid`, `eventListing`, `galleryListing`, `lessonListing`, `timetableListing`, `newsListing`, `faqSection`, and `contactPanel`
 
 The page renderer supports both layouts: add a `heroBanner` as the first item in `body`, or use the root-level `heroEyebrow`, `heroTitle`, `heroIntro`, and `heroImage` fields. If a `heroBanner` block exists, it takes precedence. Do not populate both unless you intentionally want only the block hero to display.
@@ -52,6 +52,8 @@ The website renders those root fields directly. A `heroBanner` inside the lesson
 
 **Event** (content type)
 - `title` — Text
+- `seoTitle` — Text (optional; browser/search result title)
+- `seoDescription` — Textarea (optional; search description)
 - `startDate` — Date
 - `endDate` — Date (optional; shown on event detail pages as the end of a date range)
 - `startTime` — Text
@@ -157,7 +159,7 @@ Create the following components as nestable blocks and allow them in `page.body`
 - `link` — Link
 - `openInNewTab` — Boolean
 
-**heroBanner** (legacy hero media and action settings; visible hero text always comes from the Page root fields)
+**heroBanner** (optional legacy hero media and action settings; visible hero text always comes from the Page root fields. Do not use this as a normal Body section.)
 - `image` — Asset
 - `imageAlt` — Text
 - `imageCaption` — Text
@@ -280,8 +282,8 @@ The endpoint checks the secret and the Tritons Storyblok space ID, then invalida
 
 ## Connected website features
 
-- Homepage: `home` hero fields, event stories and gallery album photos.
-- General pages: editable heading fields and reorderable `body` blocks.
+- Homepage, Lessons, Contact and all general pages: the same editable Page root fields drive the visible hero and SEO metadata; `body` drives the sections underneath.
+- A legacy `heroBanner` block is only read for its image, alt text, caption and optional hero buttons. Its old text fields are removed from the component schema by the schema maintenance script.
 - Lessons: lesson overview cards and individual detail pages from `lessonType`.
 - Timetable: recurring sessions from `timetableSession`; inactive sessions are hidden.
 - Events: calendar entries from `event`.
