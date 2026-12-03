@@ -15,6 +15,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   const settings = settingsStory?.content || {};
   const content = contactStory?.content || {};
   const blocks = getPageBlocks(content, []);
+  const hasHero = blocks.some((block: any) => block.component === "heroBanner");
   const email = String(settings.contactEmail || "").trim() || "tritonsswimgroup@gmail.com";
   const phone = String(settings.contactPhone || "").trim();
 
@@ -24,7 +25,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
       <section className="mx-auto grid max-w-7xl gap-10 px-5 py-16 lg:grid-cols-[1.1fr_.9fr] lg:px-8">
       <div>
         <span className="text-xs font-extrabold uppercase tracking-[.2em] text-violet-700">Say hello</span>
-        <h1 className="mt-3 font-display text-4xl font-extrabold text-[#251047] sm:text-5xl">Contact Tritons Swim Group</h1>
+        {hasHero ? <h2 className="mt-3 font-display text-4xl font-extrabold text-[#251047] sm:text-5xl">Contact Tritons Swim Group</h2> : <h1 className="mt-3 font-display text-4xl font-extrabold text-[#251047] sm:text-5xl">Contact Tritons Swim Group</h1>}
         <p className="mt-4 max-w-2xl leading-8 text-[#777487]">Have a question about swimming lessons in Chesham, session availability or getting started? Send the Tritons team a message and we’ll be happy to help.</p>
         <div className="mt-8"><ContactForm key={`${query.subject || ""}-${query.message || ""}`} recipient={email} initialSubject={query.subject} initialMessage={query.message}/></div>
       </div>
