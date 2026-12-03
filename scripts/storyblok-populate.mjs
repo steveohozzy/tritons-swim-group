@@ -362,7 +362,25 @@ function addSchemaFields(componentName, fields) {
   }
 }
 
+function removeSchemaFields(componentName, fieldNames) {
+  const component = componentByName.get(componentName);
+  if (!component) throw new Error(`Required Storyblok component not found: ${componentName}`);
+  const schema = structuredClone(component.schema || {});
+  let changed = false;
+  for (const name of fieldNames) {
+    if (schema[name]) {
+      delete schema[name];
+      changed = true;
+    }
+  }
+  if (changed) {
+    const { created_at, updated_at, ...componentFields } = component;
+    schemaOperations.push({ ...componentFields, schema });
+  }
+}
+
 addSchemaFields("page", { seoTitle: "text", seoDescription: "textarea" });
+removeSchemaFields("heroBanner", ["eyebrow", "title", "intro"]);
 addSchemaFields("newsArticle", {
   category: "text",
   seoTitle: "text",
