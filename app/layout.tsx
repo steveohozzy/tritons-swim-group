@@ -40,7 +40,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     sport: "Swimming",
     knowsAbout: ["Swimming lessons", "Learn to swim", "Water confidence", "Stroke development", "Adult swimming"],
     sameAs: [settings.facebookUrl?.url || settings.facebookUrl?.cached_url || settings.facebookUrl, settings.instagramUrl?.url || settings.instagramUrl?.cached_url || settings.instagramUrl]
-      .filter((url: unknown): url is string => typeof url === "string" && /^https?:\\/\\//.test(url)),
+      .filter((url: unknown): url is string => typeof url === "string" && (url.startsWith("https://") || url.startsWith("http://"))),
     address: {
       "@type": "PostalAddress",
       streetAddress: lessonVenue.streetAddress,
