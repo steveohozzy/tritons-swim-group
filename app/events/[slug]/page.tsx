@@ -10,16 +10,17 @@ async function getEventStory(slug: string) {
   return await getStory(`events/${slug}`) || await getStory(slug);
 }
 
-function formatEventDate(value: string) {
+function formatEventDate(value: string, endValue?: string) {
   if (!value) return "Date to be announced";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "Date to be announced";
-  return date.toLocaleDateString("en-GB", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
+  const format = (dateValue: string) => {
+    const date = new Date(dateValue);
+    return Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString("en-GB", {
+      weekday: "long", day: "numeric", month: "long", year: "numeric",
+    });
+  };
+  const start = format(value);
+  const end = endValue && endValue !== value ? format(endValue) : "";
+  return start ? (end ? `${start} – ${end}` : start) : "Date to be announced";
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -71,7 +72,7 @@ export default async function EventDetailPage({ params }: Props) {
         <aside className="h-fit rounded-3xl border border-violet-100 bg-[#f7f4ff] p-7">
           <h2 className="font-display text-xl font-extrabold text-[#251047]">Event details</h2>
           <div className="mt-6 space-y-5 text-sm text-[#625d70]">
-            <p className="flex items-start gap-3"><CalendarDays className="mt-0.5 shrink-0 text-violet-700" size={18}/><span>{formatEventDate(event.startDate)}</span></p>
+            <p className="flex items-start gap-3"><CalendarDays className="mt-0.5 shrink-0 text-violet-700" size={18}/><span>{formatEventDate(event.startDate, event.endDate)}</span></p>
             {(event.startTime || event.endTime) && <p className="flex items-start gap-3"><Clock3 className="mt-0.5 shrink-0 text-violet-700" size={18}/><span>{[event.startTime, event.endTime].filter(Boolean).join(" – ")}</span></p>}
             {event.location && <p className="flex items-start gap-3"><MapPin className="mt-0.5 shrink-0 text-violet-700" size={18}/><span>{event.location}</span></p>}
           </div>
