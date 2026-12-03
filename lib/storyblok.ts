@@ -122,3 +122,13 @@ export function getPageBlocks(content: any, fallbackBlocks: any[] = []) {
 
   return blocks;
 }
+
+export function getPageBodyBlocks(content: any, fallbackBlocks: any[] = []) {
+  const hasCmsBody = Array.isArray(content?.body) || Array.isArray(content?.blocks);
+  const blocks = Array.isArray(content?.body)
+    ? content.body
+    : Array.isArray(content?.blocks)
+      ? content.blocks
+      : fallbackBlocks;
+  return (hasCmsBody ? blocks : fallbackBlocks).filter((block: any) => block?.component !== "heroBanner");
+}
