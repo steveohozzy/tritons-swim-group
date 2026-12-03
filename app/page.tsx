@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { getStory, getPageBlocks } from "@/lib/storyblok";
+import { getStory, getPageBodyBlocks } from "@/lib/storyblok";
 import { StoryblokBlocks } from "@/components/storyblok-blocks";
+import { StoryblokPageHero } from "@/components/storyblok-page-hero";
 
 export async function generateMetadata(): Promise<Metadata> {
   const story = await getStory("home");
@@ -90,10 +91,11 @@ const homepageDemoBlocks = [
 export default async function HomePage() {
   const story = await getStory("home");
   const content = story?.content || {};
-  const blocks = getPageBlocks(content, homepageDemoBlocks);
+  const blocks = getPageBodyBlocks(content, homepageDemoBlocks);
 
   return (
     <div id="top">
+      <StoryblokPageHero content={content} fallback={homepageDemoBlocks[0]} breadcrumbs={[{ label: "Home" }]} />
       {blocks.map((block: any, index: number) => (
         <StoryblokBlocks key={block._uid || `home-block-${index}`} blok={block} />
       ))}
