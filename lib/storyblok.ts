@@ -95,7 +95,7 @@ export function getPageBlocks(content: any, fallbackBlocks: any[] = []) {
       ? content.blocks
       : [];
   const blocks = cmsBlocks.length ? cmsBlocks : fallbackBlocks;
-  const hasHeroBlock = blocks.some((block) => block?.component === "heroBanner");
+  const hasHeroBlock = blocks.some((block: any) => block?.component === "heroBanner");
   const hasRootHero = Boolean(
     content?.heroTitle ||
     content?.heroIntro ||
@@ -116,7 +116,7 @@ export function getPageBlocks(content: any, fallbackBlocks: any[] = []) {
       image: content.heroImage || null,
       imageAlt: content.heroImage?.alt || "",
     };
-    return [rootHero, ...blocks.filter((block) => block?.component !== "heroBanner")];
+    return [rootHero, ...blocks.filter((block: any) => block?.component !== "heroBanner")];
   }
 
   return blocks;
