@@ -23,9 +23,9 @@ export function StoryblokPageHero({
 
   return (
     <SiteHero
-      eyebrow={content?.eyebrow || content?.heroEyebrow || hero.eyebrow || fallback?.eyebrow || ""}
-      title={content?.title || content?.heroTitle || hero.title || fallback?.title || "Tritons Swim Group"}
-      intro={content?.intro || content?.heroIntro || hero.intro || fallback?.intro || ""}
+      eyebrow={content?.eyebrow || content?.heroEyebrow || fallback?.eyebrow || ""}
+      title={content?.title || content?.heroTitle || fallback?.title || "Tritons Swim Group"}
+      intro={content?.intro || content?.heroIntro || fallback?.intro || ""}
       image={image}
       imageAlt={imageAlt}
       imageCaption={hero.imageCaption}
