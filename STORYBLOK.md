@@ -40,6 +40,16 @@ The page renderer supports both layouts: add a `heroBanner` as the first item in
 
 Create page stories with these root-level slugs: `home`, `about`, `lessons`, `timetable`, `events`, `gallery`, `news`, `join-us`, `contact`, `parent-information`.
 
+**Important — the `lessons` page:** its root Page fields are the actual editable hero and SEO controls:
+- `title` — visible H1 heading
+- `eyebrow` — small text above the H1
+- `intro` — introductory paragraph below the H1
+- `seoTitle` — browser/search result title (falls back to “Swimming Lessons in Chesham | Tritons Swim Group”)
+- `seoDescription` — search description (falls back to the page intro)
+- `body` — all sections below the hero; add, edit, remove and reorder nestable blocks here
+
+The website renders those root fields directly. A `heroBanner` inside the lessons Body is not used because the root Page fields are the single source of truth for the hero. The Body is not replaced with local fallback sections when Storyblok supplies an empty Body array.
+
 **Event** (content type)
 - `title` — Text
 - `startDate` — Date
