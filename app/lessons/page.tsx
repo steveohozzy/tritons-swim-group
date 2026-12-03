@@ -7,7 +7,7 @@ import { SiteHero } from "@/components/site-hero";
 export async function generateMetadata(): Promise<Metadata> {
   const story = await getStory("lessons");
   const content = story?.content || {};
-  const title = content.seoTitle || content.title || "Swimming Lessons in Chesham | Tritons Swim Group";
+  const title = content.seoTitle || "Swimming Lessons in Chesham | Tritons Swim Group";
   const description = content.seoDescription || content.intro || "Looking for swimming lessons in Chesham? Tritons Swim Group runs lessons at Heritage House School on Cameron Road. Explore our swimming pathways and contact the team about getting started.";
   return {
     title: { absolute: title },
