@@ -157,10 +157,7 @@ Create the following components as nestable blocks and allow them in `page.body`
 - `link` — Link
 - `openInNewTab` — Boolean
 
-**heroBanner**
-- `eyebrow` — Text
-- `title` — Text
-- `intro` — Textarea
+**heroBanner** (legacy hero media and action settings; visible hero text always comes from the Page root fields)
 - `image` — Asset
 - `imageAlt` — Text
 - `imageCaption` — Text
