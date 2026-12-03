@@ -100,7 +100,10 @@ export function getPageBlocks(content: any, fallbackBlocks: any[] = []) {
     content?.heroTitle ||
     content?.heroIntro ||
     content?.heroImage?.filename ||
-    content?.heroEyebrow
+    content?.heroEyebrow ||
+    content?.title ||
+    content?.intro ||
+    content?.eyebrow
   );
 
   if (!hasHeroBlock && hasRootHero) {
