@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function EventDetailPage({ params }: Props) {
   const { slug } = await params;
-  const story = await getStory(slug);
+  const story = await getEventStory(slug);
   if (!story || story.content?.component !== "Event") notFound();
 
   const event = story.content;
