@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "tsc --noEmit",
     "storyblok:audit": "node --env-file=.env.local scripts/storyblok-audit.mjs",
-    "storyblok:populate": "node --env-file=.env.local scripts/storyblok-populate.mjs"
+    "storyblok:populate": "node --env-file=.env.local scripts/storyblok-populate.mjs",
+    "storyblok:schema": "node --env-file=.env.local scripts/storyblok-populate.mjs --apply --schema-only"
   },
   "dependencies": {
     "@storyblok/react": "^5.2.0",
