@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getStory, dedupeStoryBlocks } from "@/lib/storyblok";
+import { getStory, getPageBlocks } from "@/lib/storyblok";
 import { fallbackPageBlocks } from "@/lib/demo-content";
 import { lessonVenue } from "@/lib/site-details";
 import { StoryblokBlocks } from "@/components/storyblok-blocks";
-import { SiteHero } from "@/components/site-hero";
 
 export async function generateMetadata(): Promise<Metadata> {
   const story = await getStory("lessons");
@@ -22,31 +21,11 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function LessonsPage() {
   const story = await getStory("lessons");
   const content = story?.content || {};
-  const cmsBlocks = Array.isArray(content.body) ? content.body : Array.isArray(content.blocks) ? content.blocks : [];
-  const sourceBlocks = cmsBlocks.length ? cmsBlocks : fallbackPageBlocks.lessons || [];
-  const blocks = dedupeStoryBlocks(sourceBlocks).map((block: any, index: number) => {
-    if (block.component === "heroBanner" && index === 0) {
-      return {
-        ...block,
-        title: "Swimming Lessons in Chesham",
-        intro: "Tritons Swim Group runs swimming lessons in Chesham at Heritage House School on Cameron Road. Explore the lesson pathways and contact the team to discuss a suitable starting point."
-      };
-    }
-    return block;
-  });
-  const hasHero = blocks.some((block: any) => block.component === "heroBanner");
+  const blocks = getPageBlocks(content, fallbackPageBlocks.lessons || []);
 
   return (
     <div className="min-h-[50vh]">
-      {!hasHero && (
-        <SiteHero
-          eyebrow={content.eyebrow || "Find your level"}
-          title="Swimming Lessons in Chesham"
-          intro="Tritons Swim Group runs swimming lessons in Chesham at Heritage House School on Cameron Road. Explore the lesson pathways and contact the team to discuss a suitable starting point."
-          breadcrumbs={[{ label: "Home", href: "/" }, { label: "Swimming lessons" }]}
-        />
-      )}
-      {blocks.map((block: any) => <StoryblokBlocks key={block._uid} blok={block} />)}
+      {blocks.map((block: any, index: number) => <StoryblokBlocks key={block._uid || `lessons-block-${index}`} blok={block} />)}
       <section className="bg-violet-50 py-16">
         <div className="mx-auto grid max-w-7xl gap-8 px-5 md:grid-cols-[1fr_.8fr] lg:px-8">
           <div>
