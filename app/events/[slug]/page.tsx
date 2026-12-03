@@ -6,6 +6,10 @@ import { getStory, storyblokLink } from "@/lib/storyblok";
 
 type Props = { params: Promise<{ slug: string }> };
 
+async function getEventStory(slug: string) {
+  return await getStory(`events/${slug}`) || await getStory(slug);
+}
+
 function formatEventDate(value: string) {
   if (!value) return "Date to be announced";
   const date = new Date(value);
@@ -20,7 +24,7 @@ function formatEventDate(value: string) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const story = await getStory(slug);
+  const story = await getEventStory(slug);
   const title = story?.content?.seoTitle || `${story?.content?.title || story?.name || "Tritons event"} | Tritons Swim Group`;
   const description = story?.content?.seoDescription || story?.content?.description || `Find details about ${story?.content?.title || story?.name || "this event"}, an event from Tritons Swim Group in Chesham.`;
   return { title: { absolute: title }, description, alternates: { canonical: `/events/${slug}` }, openGraph: { title, description, url: `/events/${slug}` } };
