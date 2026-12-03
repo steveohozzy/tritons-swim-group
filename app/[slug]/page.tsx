@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pageContent, fallbackPageBlocks } from "@/lib/demo-content";
-import { getStory, getPageBlocks } from "@/lib/storyblok";
+import { getStory, getPageBodyBlocks } from "@/lib/storyblok";
 import { StoryblokBlocks } from "@/components/storyblok-blocks";
 import { ContactForm } from "@/components/contact-form";
-import { SiteHero } from "@/components/site-hero";
+import { StoryblokPageHero } from "@/components/storyblok-page-hero";
 
 const known = Object.keys(pageContent);
 export async function generateStaticParams() {
@@ -39,22 +39,11 @@ export default async function ContentPage({ params, searchParams }: { params: Pr
   const fallback = pageContent[slug];
   if (!story && !fallback) notFound();
   const content = story?.content || {};
-  const blocks = getPageBlocks(content, fallbackPageBlocks[slug] || []);
-  const hasHeroBlock = blocks.some((block: any) => block.component === "heroBanner");
-  const title = content.title || fallback?.title || slug.replaceAll("-", " ");
-  const eyebrow = content.eyebrow || fallback?.eyebrow || "";
-  const intro = content.intro || fallback?.intro || "";
+  const blocks = getPageBodyBlocks(content, fallbackPageBlocks[slug] || []);
 
   return (
     <div className="min-h-[50vh]">
-      {!hasHeroBlock && (
-        <SiteHero
-          eyebrow={eyebrow}
-          title={title}
-          intro={intro}
-          breadcrumbs={[{ label: "Home", href: "/" }, { label: slug.replaceAll("-", " ") }]}
-        />
-      )}
+      <StoryblokPageHero content={content} fallback={fallback} breadcrumbs={[{ label: "Home", href: "/" }, { label: fallback?.title || slug.replaceAll("-", " ") }]}/>
       {blocks.map((block: any, index: number) => <StoryblokBlocks key={block._uid || `${slug}-block-${index}`} blok={block} />)}
       {slug === "contact" && (
         <section className="mx-auto grid max-w-7xl gap-10 px-5 py-16 lg:grid-cols-[1.1fr_.9fr] lg:px-8">
